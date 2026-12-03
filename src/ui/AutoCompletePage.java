@@ -24,8 +24,8 @@ import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 
 /*
+Auto-complete page layout and styling by Antony Sajesh, 10/26/2026.
 Auto-complete page connected to the database by Dev Sheth, 11/18/2026, with AI assistance (Claude).
-Layout and styling by the UI team.
 */
 /**
  * The Auto-complete page: write a sentence and choose a suggested next word.
