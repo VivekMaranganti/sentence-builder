@@ -13,8 +13,8 @@ import java.util.List;
 import java.util.function.Function;
 
 /*
+Word Explorer layout and styling by Antony Sajesh, 10/26/2026.
 Word Explorer connected to the database by Dev Sheth, 11/18/2026, with AI assistance (Claude).
-Layout and styling by the UI team.
 */
 /**
  * The Word Explorer: every word in the database. Search, sort, filter, and fix
