@@ -21,8 +21,8 @@ import java.util.function.Consumer;
 import java.util.function.Function;
 
 /*
+Home page layout and styling by Antony Sajesh, 10/19/2026.
 Home page connected to the database by Dev Sheth, 11/17/2026, with AI assistance (Claude).
-Layout and styling by the UI team.
 */
 /** The Home page: an overview of the word database. */
 public class HomePage {
