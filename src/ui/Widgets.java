@@ -5,12 +5,17 @@ import javafx.scene.control.Label;
 import javafx.scene.control.ScrollPane;
 import javafx.scene.layout.VBox;
 
+/*
+Written by Sushant Ganji, 10/20/2026.
+*/
 /** Small pieces that every page uses, so the pages look the same. */
 final class Widgets {
 
+    // Written by Sushant Ganji, 10/20/2026.
     private Widgets() {
     }
 
+    // Written by Sushant Ganji, 10/20/2026.
     /** The big page title with a one-line description under it. */
     static VBox header(String title, String subtitle) {
         Label titleLabel = new Label(title);
@@ -31,6 +36,7 @@ final class Widgets {
         return scroll;
     }
 
+    // Written by Sushant Ganji, 10/20/2026.
     /** A small uppercase label above a field, like "OPTIONS". */
     static Label caption(String text) {
         Label label = new Label(text.toUpperCase());
@@ -38,6 +44,7 @@ final class Widgets {
         return label;
     }
 
+    // Written by Sushant Ganji, 10/20/2026.
     /** A small rounded tag. Color is "blue", "green" or "orange". */
     static Label pill(String text, String color) {
         Label label = new Label(text);

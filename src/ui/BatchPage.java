@@ -20,7 +20,7 @@ import java.util.List;
 
 /*
 Batch page connected to the database by Dev Sheth, 11/18/2026, with AI assistance (Claude).
-Layout and styling by the UI team.
+Layout and styling by Sushant Ganji, 10/20/2026.
 */
 /**
  * The Batch Generate page: make several sentences at once, tick the ones to
@@ -61,12 +61,14 @@ public class BatchPage {
         updateSummary();
     }
 
+    // Written by Sushant Ganji, 10/20/2026.
     public Parent getView() {
         return view;
     }
 
     // ---------------- Settings ----------------
 
+    // Written by Sushant Ganji, 10/20/2026.
     private HBox settingsCard() {
         howMany.setPrefWidth(150);
         algorithm.getItems().addAll(AppService.ALGORITHMS);
@@ -87,6 +89,7 @@ public class BatchPage {
         return card;
     }
 
+    // Written by Sushant Ganji, 10/20/2026.
     private VBox field(String caption, Region input) {
         return new VBox(6, Widgets.caption(caption), input);
     }
@@ -185,6 +188,7 @@ public class BatchPage {
 
     // ---------------- Results ----------------
 
+    // Written by Sushant Ganji, 10/20/2026.
     private VBox resultsCard() {
         selectAll.getStyleClass().add("select-all");
         selectAll.selectedProperty().addListener((obs, was, isSelected) -> {
@@ -204,6 +208,7 @@ public class BatchPage {
         return card;
     }
 
+    // Written by Sushant Ganji, 10/20/2026.
     /**
      * One generated sentence with a checkbox. Sentences already in the database
      * start unticked.
@@ -233,6 +238,7 @@ public class BatchPage {
         return row;
     }
 
+    // Written by Sushant Ganji, 10/20/2026.
     private HBox footer() {
         Button discard = new Button("Discard all");
         discard.setOnAction(e -> {
@@ -251,6 +257,7 @@ public class BatchPage {
         return footer;
     }
 
+    // Written by Sushant Ganji, 10/20/2026.
     private void updateSummary() {
         long selected = rowChecks.stream().filter(CheckBox::isSelected).count();
         long total = rowChecks.size();

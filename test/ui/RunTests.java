@@ -9,8 +9,12 @@ import java.io.PrintWriter;
 
 import static org.junit.platform.engine.discovery.DiscoverySelectors.selectPackage;
 
+/*
+Written by Sushant Ganji, 10/27/2026.
+*/
 /** Runs every JUnit test in the ui package and exits non-zero if any fail (no Maven/Gradle needed). */
 public class RunTests {
+    // Written by Sushant Ganji, 10/27/2026.
     public static void main(String[] args) {
         var request = LauncherDiscoveryRequestBuilder.request().selectors(selectPackage("ui")).build();
         var listener = new SummaryGeneratingListener();

@@ -9,22 +9,28 @@ import java.util.List;
 
 import static org.junit.jupiter.api.Assertions.*;
 
+/*
+Written by Sushant Ganji, 10/27/2026.
+*/
 class SidebarTest {
 
     private static final List<String> PAGES = List.of(
             Sidebar.HOME, Sidebar.IMPORT, Sidebar.GENERATE, Sidebar.BATCH,
             Sidebar.AUTOCOMPLETE, Sidebar.WORDS, Sidebar.REPORTS);
 
+    // Written by Sushant Ganji, 10/27/2026.
     @BeforeAll
     static void startToolkit() throws Exception {
         FxTestSupport.startToolkit();
     }
 
+    // Written by Sushant Ganji, 10/27/2026.
     private static List<Button> navButtons(Sidebar sidebar) {
         return FxTestSupport.findAll(sidebar.getView(), Button.class,
                 b -> b.getStyleClass().contains("nav-button"));
     }
 
+    // Written by Sushant Ganji, 10/27/2026.
     @Test
     void hasOneNavButtonPerPageInOrder() throws Exception {
         Sidebar sidebar = FxTestSupport.onFxThread(() -> new Sidebar(page -> { }));
@@ -32,6 +38,7 @@ class SidebarTest {
         assertEquals(PAGES, navButtons(sidebar).stream().map(Button::getText).toList());
     }
 
+    // Written by Sushant Ganji, 10/27/2026.
     @Test
     void clickingAButtonReportsItsPageName() throws Exception {
         List<String> clicked = new ArrayList<>();
@@ -42,6 +49,7 @@ class SidebarTest {
         assertEquals(PAGES, clicked);
     }
 
+    // Written by Sushant Ganji, 10/27/2026.
     @Test
     void setActiveHighlightsOnlyThatButton() throws Exception {
         Sidebar sidebar = FxTestSupport.onFxThread(() -> new Sidebar(page -> { }));
@@ -54,6 +62,7 @@ class SidebarTest {
         }
     }
 
+    // Written by Sushant Ganji, 10/27/2026.
     @Test
     void setActiveMovesTheHighlightAndNeverDuplicatesIt() throws Exception {
         Sidebar sidebar = FxTestSupport.onFxThread(() -> new Sidebar(page -> { }));
@@ -71,6 +80,7 @@ class SidebarTest {
         assertEquals(1, active.get(0).getStyleClass().stream().filter("active"::equals).count());
     }
 
+    // Written by Sushant Ganji, 10/27/2026.
     @Test
     void unknownPageLeavesNothingHighlighted() throws Exception {
         Sidebar sidebar = FxTestSupport.onFxThread(() -> new Sidebar(page -> { }));

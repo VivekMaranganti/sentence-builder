@@ -1,5 +1,7 @@
 # UI guide
 
+<!-- Written by Sushant Ganji, 10/27/2026. -->
+
 The UI is a JavaFX desktop app in `src/ui/`. Run it from the repo root (see the README).
 
 ## Pages and navigation

@@ -13,21 +13,28 @@ import java.util.List;
 
 import static org.junit.jupiter.api.Assertions.*;
 
+/*
+Written by Sushant Ganji, 10/27/2026.
+*/
 class GeneratePageTest {
 
+    // Written by Sushant Ganji, 10/27/2026.
     @BeforeAll
     static void startToolkit() throws Exception {
         FxTestSupport.startToolkit();
     }
 
+    // Written by Sushant Ganji, 10/27/2026.
     private static GeneratePage newPage() throws Exception {
         return FxTestSupport.onFxThread(GeneratePage::new);
     }
 
+    // Written by Sushant Ganji, 10/27/2026.
     private static List<RadioButton> radios(GeneratePage page) {
         return FxTestSupport.findAll(page.getView(), RadioButton.class);
     }
 
+    // Written by Sushant Ganji, 10/27/2026.
     @Test
     void offersThreeAlgorithmsWithWeightedBigramSelected() throws Exception {
         List<RadioButton> radios = radios(newPage());
@@ -37,6 +44,7 @@ class GeneratePageTest {
         assertEquals(List.of(true, false, false), radios.stream().map(RadioButton::isSelected).toList());
     }
 
+    // Written by Sushant Ganji, 10/27/2026.
     @Test
     void onlyOneAlgorithmCanBeSelectedAtATime() throws Exception {
         GeneratePage page = newPage();
@@ -46,6 +54,7 @@ class GeneratePageTest {
         assertEquals(List.of(false, true, false), radios(page).stream().map(RadioButton::isSelected).toList());
     }
 
+    // Written by Sushant Ganji, 10/27/2026.
     @Test
     void selectedChoiceBoxGetsTheSelectedStyleExactlyOnce() throws Exception {
         GeneratePage page = newPage();
@@ -62,6 +71,7 @@ class GeneratePageTest {
                 choices.stream().map(c -> c.getStyleClass().contains("selected")).toList());
     }
 
+    // Written by Sushant Ganji, 10/27/2026.
     @Test
     void clickingAnywhereOnAChoiceSelectsIt() throws Exception {
         GeneratePage page = newPage();
@@ -75,6 +85,7 @@ class GeneratePageTest {
         assertTrue(radios(page).get(2).isSelected());
     }
 
+    // Written by Sushant Ganji, 10/27/2026.
     @Test
     void defaultsAreSetOnTheFields() throws Exception {
         GeneratePage page = newPage();

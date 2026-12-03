@@ -11,17 +11,23 @@ import java.util.List;
 
 import static org.junit.jupiter.api.Assertions.*;
 
+/*
+Written by Sushant Ganji, 10/27/2026.
+*/
 class ImportPageTest {
 
+    // Written by Sushant Ganji, 10/27/2026.
     @BeforeAll
     static void startToolkit() throws Exception {
         FxTestSupport.startToolkit();
     }
 
+    // Written by Sushant Ganji, 10/27/2026.
     private static ImportPage newPage() throws Exception {
         return FxTestSupport.onFxThread(ImportPage::new);
     }
 
+    // Written by Sushant Ganji, 10/27/2026.
     @Test
     void optionsDefaultToStripHeaderAndLowerCaseOnly() throws Exception {
         List<CheckBox> options = FxTestSupport.findAll(newPage().getView(), CheckBox.class);
@@ -30,6 +36,7 @@ class ImportPageTest {
         assertEquals(List.of(true, true, false), options.stream().map(CheckBox::isSelected).toList());
     }
 
+    // Written by Sushant Ganji, 10/27/2026.
     @Test
     void historyTableHasSixColumnsAndFourRows() throws Exception {
         TableView<?> table = FxTestSupport.find(newPage().getView(), TableView.class, t -> true);
@@ -39,6 +46,7 @@ class ImportPageTest {
         assertEquals(4, table.getItems().size());
     }
 
+    // Written by Sushant Ganji, 10/27/2026.
     @Test
     void historyHeaderCountMatchesRows() throws Exception {
         ImportPage page = newPage();
@@ -48,6 +56,7 @@ class ImportPageTest {
                 l -> (table.getItems().size() + " files").equals(l.getText())).size() == 1);
     }
 
+    // Written by Sushant Ganji, 10/27/2026.
     @Test
     void progressBarShowsSampleProgress() throws Exception {
         ProgressBar bar = FxTestSupport.find(newPage().getView(), ProgressBar.class, b -> true);
@@ -55,6 +64,7 @@ class ImportPageTest {
         assertEquals(0.62, bar.getProgress(), 1e-9);
     }
 
+    // Written by Sushant Ganji, 10/27/2026.
     @Test
     void dropZoneNamesTheSupportedFormat() throws Exception {
         ImportPage page = newPage();

@@ -14,6 +14,9 @@ import java.util.LinkedHashMap;
 import java.util.Map;
 import java.util.function.Consumer;
 
+/*
+Written by Sushant Ganji, 10/20/2026.
+*/
 /** The dark navigation sidebar shown on every page. */
 public class Sidebar {
 
@@ -76,10 +79,12 @@ public class Sidebar {
         view.setMinWidth(240);
     }
 
+    // Written by Sushant Ganji, 10/20/2026.
     public Parent getView() {
         return view;
     }
 
+    // Written by Sushant Ganji, 10/20/2026.
     /** Highlights the button for the given page. */
     public void setActive(String page) {
         buttons.forEach((name, button) -> {
@@ -95,6 +100,7 @@ public class Sidebar {
         dbStatusLabel.setText(connected ? "MySQL · connected" : "MySQL · not connected");
     }
 
+    // Written by Sushant Ganji, 10/20/2026.
     private void addNavButton(String text, String icon, Consumer<String> onNavigate) {
         SVGPath iconShape = new SVGPath();
         iconShape.setContent(icon);

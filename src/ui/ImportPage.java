@@ -34,7 +34,7 @@ import java.util.function.Function;
 
 /*
 Import page connected to the importer by Dev Sheth, 11/17/2026, with AI assistance (Claude).
-Layout and styling by the UI team.
+Layout and styling by Sushant Ganji, 10/20/2026.
 */
 /**
  * The Import page: pick text files, choose how to read them, and see the import
@@ -86,12 +86,14 @@ public class ImportPage {
         loadHistory();
     }
 
+    // Written by Sushant Ganji, 10/20/2026.
     public Parent getView() {
         return view;
     }
 
     // ---------------- Top row ----------------
 
+    // Written by Sushant Ganji, 10/20/2026.
     private VBox pickFilesCard() {
         VBox card = new VBox(20, dropZone(), options());
         card.getStyleClass().add("card");
@@ -134,6 +136,7 @@ public class ImportPage {
         return zone;
     }
 
+    // Written by Sushant Ganji, 10/20/2026.
     private VBox options() {
         stripHeader.setSelected(true);
         lowerCase.setSelected(true);
@@ -171,6 +174,7 @@ public class ImportPage {
         return card;
     }
 
+    // Written by Sushant Ganji, 10/20/2026.
     private VBox countBlock(String name, Label number) {
         number.getStyleClass().add("count");
         return new VBox(2, Widgets.muted(name), number);
@@ -258,6 +262,7 @@ public class ImportPage {
 
     // ---------------- History ----------------
 
+    // Written by Sushant Ganji, 10/20/2026.
     private VBox historyCard() {
         table.getColumns().add(column("File", 3, ImportRow::file, "mono"));
         table.getColumns().add(column("Words", 1, ImportRow::words));
@@ -319,6 +324,7 @@ public class ImportPage {
         table.setPrefHeight(38 + 44 * Math.min(Math.max(rows.size(), 2), 10) + 2);
     }
 
+    // Written by Sushant Ganji, 10/20/2026.
     /**
      * A text column. The width is a share of the table, so 2 is twice as wide as 1.
      */
@@ -341,6 +347,7 @@ public class ImportPage {
         return column;
     }
 
+    // Written by Sushant Ganji, 10/20/2026.
     /** The status column shows a colored tag instead of plain text. */
     private TableColumn<ImportRow, String> statusColumn() {
         TableColumn<ImportRow, String> column = new TableColumn<>("Status");

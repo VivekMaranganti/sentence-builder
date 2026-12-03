@@ -25,7 +25,7 @@ import java.util.List;
 
 /*
 Generate page connected to the database by Dev Sheth, 11/16/2026, with AI assistance (Claude).
-Layout and styling by the UI team.
+Layout and styling by Sushant Ganji, 10/20/2026.
 */
 /**
  * The Generate page: pick a starting word and an algorithm, then see the
@@ -53,6 +53,7 @@ public class GeneratePage {
     private String lastText;
     private String lastAlgorithm;
 
+    // Written by Sushant Ganji, 10/20/2026.
     public GeneratePage(AppService service) {
         this.service = service;
         VBox right = new VBox(24, resultCard(), sessionCard());
@@ -65,12 +66,14 @@ public class GeneratePage {
         view.getStylesheets().add(new File("src/ui/css/generate.css").toURI().toString());
     }
 
+    // Written by Sushant Ganji, 10/20/2026.
     public Parent getView() {
         return view;
     }
 
     // ---------------- Left: options ----------------
 
+    // Written by Sushant Ganji, 10/20/2026.
     private VBox optionsCard() {
         VBox algorithmChoices = new VBox(8,
                 algorithmChoice("Weighted bigram",
@@ -102,11 +105,13 @@ public class GeneratePage {
         return card;
     }
 
+    // Written by Sushant Ganji, 10/20/2026.
     private <T extends Region> T spaced(T node) {
         VBox.setMargin(node, new Insets(10, 0, 0, 0));
         return node;
     }
 
+    // Written by Sushant Ganji, 10/20/2026.
     private VBox algorithmChoice(String name, String description, boolean selected) {
         RadioButton radio = new RadioButton(name);
         radio.setToggleGroup(algorithms);
@@ -192,6 +197,7 @@ public class GeneratePage {
 
     // ---------------- Right: result and session ----------------
 
+    // Written by Sushant Ganji, 10/20/2026.
     private VBox resultCard() {
         Label heading = Widgets.caption("Result");
         Region gap = new Region();
@@ -250,6 +256,7 @@ public class GeneratePage {
         thread.start();
     }
 
+    // Written by Sushant Ganji, 10/20/2026.
     private VBox chip(String word, String chance, boolean unlikely) {
         Label wordLabel = new Label(word);
         wordLabel.getStyleClass().addAll("mono", "chip-word");
@@ -265,6 +272,7 @@ public class GeneratePage {
         return chip;
     }
 
+    // Written by Sushant Ganji, 10/20/2026.
     private VBox sessionCard() {
         Label title = new Label("This session");
         title.getStyleClass().add("section-title");
@@ -274,6 +282,7 @@ public class GeneratePage {
         return card;
     }
 
+    // Written by Sushant Ganji, 10/20/2026.
     private HBox sessionRow(String text, String algorithm) {
         Label label = new Label(text);
         Region gap = new Region();

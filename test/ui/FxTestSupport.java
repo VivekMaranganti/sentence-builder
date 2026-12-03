@@ -13,14 +13,19 @@ import java.util.concurrent.TimeUnit;
 import java.util.concurrent.atomic.AtomicReference;
 import java.util.function.Predicate;
 
+/*
+Written by Sushant Ganji, 10/27/2026.
+*/
 /** Starts the JavaFX toolkit once and gives tests ways to build pages and find nodes in them. */
 final class FxTestSupport {
 
     private static boolean started;
 
+    // Written by Sushant Ganji, 10/27/2026.
     private FxTestSupport() {
     }
 
+    // Written by Sushant Ganji, 10/27/2026.
     static synchronized void startToolkit() throws InterruptedException {
         if (started) {
             return;
@@ -37,6 +42,7 @@ final class FxTestSupport {
         started = true;
     }
 
+    // Written by Sushant Ganji, 10/27/2026.
     /** Runs the code on the JavaFX thread and returns its result (or rethrows its failure). */
     static <T> T onFxThread(Callable<T> work) throws Exception {
         if (Platform.isFxApplicationThread()) {
@@ -63,6 +69,7 @@ final class FxTestSupport {
         return result.get();
     }
 
+    // Written by Sushant Ganji, 10/27/2026.
     static void onFxThread(Runnable work) throws Exception {
         onFxThread(() -> {
             work.run();
@@ -70,6 +77,7 @@ final class FxTestSupport {
         });
     }
 
+    // Written by Sushant Ganji, 10/27/2026.
     /** Every node under root (including root) that has the given type and passes the filter. */
     static <T extends Node> List<T> findAll(Node root, Class<T> type, Predicate<T> filter) {
         List<T> found = new ArrayList<>();
@@ -77,16 +85,19 @@ final class FxTestSupport {
         return found;
     }
 
+    // Written by Sushant Ganji, 10/27/2026.
     static <T extends Node> List<T> findAll(Node root, Class<T> type) {
         return findAll(root, type, node -> true);
     }
 
+    // Written by Sushant Ganji, 10/27/2026.
     /** The first node of this type that passes the filter; fails the test if there is none. */
     static <T extends Node> T find(Node root, Class<T> type, Predicate<T> filter) {
         return findAll(root, type, filter).stream().findFirst()
                 .orElseThrow(() -> new AssertionError("No " + type.getSimpleName() + " matched under " + root));
     }
 
+    // Written by Sushant Ganji, 10/27/2026.
     private static <T extends Node> void collect(Node node, Class<T> type, Predicate<T> filter, List<T> found) {
         if (type.isInstance(node) && filter.test(type.cast(node))) {
             found.add(type.cast(node));
