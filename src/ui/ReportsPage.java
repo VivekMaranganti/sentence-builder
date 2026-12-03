@@ -18,8 +18,8 @@ import java.util.List;
 import java.util.function.Function;
 
 /*
+Reports page layout and styling by Antony Sajesh, 10/26/2026.
 Reports connected to the database by Dev Sheth, 11/18/2026, with AI assistance (Claude).
-Layout and styling by the UI team.
 */
 /**
  * Reports: generated sentences, duplicates, and word statistics, with CSV
