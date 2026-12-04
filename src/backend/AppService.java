@@ -274,6 +274,16 @@ public class AppService {
 
     // ---------------- Auto-complete ----------------
 
+    // Auto-complete suggestions.
+    // Written by Dev Sheth, 11/16/2026, with AI assistance (Claude). Builds upon the
+    // earlier in-memory autoComplete() by Vivek Maranganti, 10/27/2026.
+    // Prompts used by Vivek Maranganti for the original auto-complete:
+    // 1. "ok now lets work on the auto-complete feature."
+    // 2. "why though. Autocomplete processes every word thats being typed, and
+    // adding unseen words to the database are also processing every word thatts
+    // being typed. Cant this be done in the same function?"
+    // 3. "Yes, lets have it done in the same function, but it shouldn't happen
+    // automatically, because there may be typos"
     /** Top 5 next words after the given word, with their share of all followers. */
     public List<Suggestion> suggestNext(String previousWord) throws SQLException {
         String sql = "SELECT w.word_text, t.transition_count FROM word_transitions t "
@@ -301,6 +311,9 @@ public class AppService {
         return result;
     }
 
+    // Records a chosen or typed word. Written by Dev Sheth, 11/16/2026, with AI
+    // assistance (Claude). Replaces the word-adding part of the original
+    // autoComplete() by Vivek Maranganti, 10/27/2026 (see suggestNext for prompts).
     /**
      * The user chose or typed a word after previousWord (null at the start of a
      * sentence).

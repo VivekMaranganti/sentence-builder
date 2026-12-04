@@ -145,10 +145,21 @@ public class GeneratePage {
 
     // ---------------- Generating ----------------
 
+    // Vivek Maranganti, 12/04/2026.
+    // Prompt: "can u change the error to be brighter and red and more noticable?"
+    // Shows a message under the Generate button. Errors get the red "error-text" style.
+    private void setStatus(String text, boolean error) {
+        status.setText(text);
+        status.getStyleClass().remove("error-text");
+        if (error) {
+            status.getStyleClass().add("error-text");
+        }
+    }
+
     private void generate() {
         String seed = startingWord.getText().trim();
         if (seed.isEmpty()) {
-            status.setText("Type a starting word first.");
+            setStatus("Type a starting word first.", true);
             return;
         }
         int max = 15;
@@ -161,7 +172,7 @@ public class GeneratePage {
         boolean stop = stopAtEnd.isSelected();
         int maxLen = max;
 
-        status.setText("Generating...");
+        setStatus("Generating...", false);
         Task<Result> task = new Task<>() {
             @Override
             protected Result call() throws Exception {
@@ -175,9 +186,9 @@ public class GeneratePage {
         task.setOnFailed(e -> {
             Throwable ex = task.getException();
             if (ex instanceof IllegalArgumentException) {
-                status.setText("“" + seed + "” isn't in the database.");
+                setStatus("“" + seed + "” isn't in the database.", true);
             } else {
-                status.setText("Database error: " + ex.getMessage());
+                setStatus("Database error: " + ex.getMessage(), true);
             }
         });
         Thread thread = new Thread(task);
@@ -188,7 +199,7 @@ public class GeneratePage {
     private void showResult(Result result) {
         lastText = result.text();
         lastAlgorithm = result.algorithm();
-        status.setText("");
+        setStatus("", false);
         sentence.setText(result.text());
         algorithmPill.setText(result.algorithm() + " · " + result.steps().size() + " words");
 
@@ -226,7 +237,7 @@ public class GeneratePage {
                 ClipboardContent content = new ClipboardContent();
                 content.putString(lastText);
                 Clipboard.getSystemClipboard().setContent(content);
-                status.setText("Copied.");
+                setStatus("Copied.", false);
             }
         });
 
@@ -249,7 +260,7 @@ public class GeneratePage {
             return;
         }
         String text = lastText;
-        status.setText("Adding to corpus...");
+        setStatus("Adding to corpus...", false);
         Task<Void> task = new Task<>() {
             @Override
             protected Void call() throws Exception {
@@ -257,8 +268,8 @@ public class GeneratePage {
                 return null;
             }
         };
-        task.setOnSucceeded(e -> status.setText("Added to the corpus."));
-        task.setOnFailed(e -> status.setText("Database error: " + task.getException().getMessage()));
+        task.setOnSucceeded(e -> setStatus("Added to the corpus.", false));
+        task.setOnFailed(e -> setStatus("Database error: " + task.getException().getMessage(), true));
         Thread thread = new Thread(task);
         thread.setDaemon(true);
         thread.start();

@@ -35,6 +35,17 @@
 .field-label { -fx-font-size: 12px; -fx-font-weight: bold; -fx-text-fill: #4A5360; }
 .stat-value { -fx-font-size: 30px; -fx-font-weight: bold; -fx-text-fill: #1B1F24; }
 .muted { -fx-font-size: 13px; -fx-text-fill: #4A5360; }
+/* Error messages: bright red, bold, on a light red banner so they stand out. */
+.muted.error-text {
+    -fx-font-size: 14px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #E0201B;
+    -fx-background-color: #FDE8E7;
+    -fx-background-radius: 6;
+    -fx-border-color: #E0201B;
+    -fx-border-radius: 6;
+    -fx-padding: 8 12 8 12;
+}
 
 /* ---------- Buttons ---------- */
 .button {
