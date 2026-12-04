@@ -1,3 +1,7 @@
+/* Reports page
+   Written by Antony Sajesh, 10/26/2026.
+   Used AI (Claude) to write these styles.
+   Prompt: see ReportsPage.java (same prompt). */
 /* Reports page */
 .reports-page .tab-pane > .tab-header-area { -fx-padding: 0; }
 .reports-page .tab-pane > .tab-header-area > .tab-header-background { -fx-background-color: transparent; -fx-border-color: transparent transparent #DDE1E6 transparent; }

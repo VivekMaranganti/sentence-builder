@@ -13,6 +13,14 @@ import java.util.HashMap;
 import java.util.Map;
 import java.util.function.Supplier;
 
+/*
+Written by Antony Sajesh, 10/19/2026.
+Used AI (Claude) to set up the app launcher and page switching.
+Prompt: "Use the attached mockup to build HomePage.java for our Sentence Builder app in JavaFX.
+   Follow the layout, spacing, and navigation shown in the mockup. Set up App.java to launch the
+   app and handle switching between pages. Keep the code straightforward and follow the existing
+   project structure."
+*/
 /** Starts the app: a sidebar on the left and the current page in the middle. */
 public class App extends Application {
 
@@ -28,6 +36,7 @@ public class App extends Application {
     private final Map<String, Runnable> refreshers = new HashMap<>();
 
     @Override
+    // Written by Antony Sajesh, 10/19/2026.
     public void start(Stage stage) {
         pages.put(Sidebar.HOME, () -> {
             HomePage p = new HomePage(this::show, service);
@@ -84,6 +93,7 @@ public class App extends Application {
         }
     }
 
+    // Written by Antony Sajesh, 10/19/2026.
     public static void main(String[] args) {
         launch(args);
     }

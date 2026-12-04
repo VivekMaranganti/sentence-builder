@@ -22,6 +22,14 @@ import java.util.function.Function;
 
 /*
 Home page layout and styling by Antony Sajesh, 10/19/2026.
+Used AI (Claude) to build this page from our mockup.
+Prompt: "Use the attached mockup to build HomePage.java for our Sentence Builder app in JavaFX.
+   Follow the layout, spacing, and navigation shown in the mockup. Set up App.java to launch the
+   app and handle switching between pages. Keep the code straightforward and follow the existing
+   project structure."
+Prompt: "Compare the implemented pages with the mockups and fix any differences in spacing, sizing,
+   alignment, and colors. Make sure navigation works between all the pages and that the app
+   compiles and runs."
 Home page connected to the database by Dev Sheth, 11/17/2026, with AI assistance (Claude).
 */
 /** The Home page: an overview of the word database. */
@@ -43,6 +51,7 @@ public class HomePage {
     private final ScrollPane view;
 
     /** Keeps the old signature so the existing tests still compile. */
+    // Written by Antony Sajesh, 10/26/2026.
     public HomePage(Consumer<String> onNavigate) {
         this(onNavigate, null);
     }
@@ -91,6 +100,7 @@ public class HomePage {
         thread.start();
     }
 
+    // Written by Antony Sajesh, 10/19/2026.
     private ScrollPane buildContent() {
         VBox page = new VBox(24, header(), statTiles(), new HBox(24, quickActions(), recentImports()),
                 recentSentences());
@@ -102,6 +112,7 @@ public class HomePage {
         return scroll;
     }
 
+    // Written by Antony Sajesh, 10/19/2026.
     private HBox header() {
         Label title = new Label("Home");
         title.getStyleClass().add("page-title");
@@ -119,6 +130,7 @@ public class HomePage {
         return header;
     }
 
+    // Written by Antony Sajesh, 10/19/2026.
     private HBox statTiles() {
         return new HBox(16,
                 statTile("UNIQUE WORDS", uniqueValue),
@@ -138,6 +150,7 @@ public class HomePage {
         return tile;
     }
 
+    // Written by Antony Sajesh, 10/19/2026.
     private VBox quickActions() {
         Label title = new Label("Quick actions");
         title.getStyleClass().add("section-title");
@@ -153,6 +166,7 @@ public class HomePage {
         return card;
     }
 
+    // Written by Antony Sajesh, 10/26/2026.
     private Button actionButton(String text, String destination) {
         Button button = new Button(text);
         button.getStyleClass().add("action");
@@ -161,6 +175,7 @@ public class HomePage {
         return button;
     }
 
+    // Written by Antony Sajesh, 10/19/2026.
     private VBox recentImports() {
         importsTable.getColumns().add(importColumn("File", r -> r.file()));
         importsTable.getColumns().add(importColumn("Words", r -> String.format("%,d", r.words())));
@@ -182,6 +197,7 @@ public class HomePage {
         return column;
     }
 
+    // Written by Antony Sajesh, 10/19/2026.
     private VBox recentSentences() {
         sentencesList.setPlaceholder(mutedLabel("No sentences generated yet."));
         sentencesList.setPrefHeight(150);
@@ -194,6 +210,7 @@ public class HomePage {
         return card;
     }
 
+    // Written by Antony Sajesh, 10/26/2026.
     private HBox cardHeader(String title, String linkText, String destination) {
         Label titleLabel = new Label(title);
         titleLabel.getStyleClass().add("section-title");
@@ -209,6 +226,7 @@ public class HomePage {
         return header;
     }
 
+    // Written by Antony Sajesh, 10/19/2026.
     private Label mutedLabel(String text) {
         Label label = new Label(text);
         label.getStyleClass().add("muted");

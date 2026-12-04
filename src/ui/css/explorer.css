@@ -1,3 +1,7 @@
+/* Word Explorer page
+   Written by Antony Sajesh, 10/26/2026.
+   Used AI (Claude) to write these styles.
+   Prompt: see WordExplorerPage.java (same prompt). */
 /* Word Explorer page */
 .word-explorer .table-row-cell { -fx-background-color: white; -fx-border-color: transparent transparent #EEF0F3 transparent; }
 .word-explorer .table-row-cell:selected { -fx-background-color: #E3EAF6; }

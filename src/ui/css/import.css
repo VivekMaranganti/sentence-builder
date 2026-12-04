@@ -1,5 +1,7 @@
 /* Import page
-   Written by Sushant Ganji, 10/20/2026. */
+   Written by Sushant Ganji, 10/20/2026.
+   Used AI (Claude) to write these styles.
+   Prompt: see ImportPage.java (same prompt). */
 
 .drop-zone {
     -fx-background-color: #FAFBFC;

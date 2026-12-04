@@ -26,6 +26,14 @@ import java.util.List;
 /*
 Generate page connected to the database by Dev Sheth, 11/16/2026, with AI assistance (Claude).
 Layout and styling by Sushant Ganji, 10/20/2026.
+Used AI (Claude) to build this page from our mockup.
+Prompt: "Build GeneratePage.java based on the generate page mockup. Match the placement of the headings,
+   controls, and results shown. Connect it to the existing backend methods where available,
+   and use clearly labeled sample data where needed for now. Add the page-specific styling
+   in generate.css."
+Prompt: "Compare the implemented pages with the mockups and fix any differences in spacing, sizing,
+   alignment, and colors. Make sure navigation works between all the pages and that the app
+   compiles and runs."
 */
 /**
  * The Generate page: pick a starting word and an algorithm, then see the

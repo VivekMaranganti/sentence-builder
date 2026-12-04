@@ -25,6 +25,13 @@ import java.util.concurrent.Executors;
 
 /*
 Auto-complete page layout and styling by Antony Sajesh, 10/26/2026.
+Used AI (Claude) to build this page from our mockup.
+Prompt: "Create AutoCompletePage.java to match the autocomplete mockup. Follow the layout for the
+   text input, suggestions, and any controls shown. Connect the suggestions to our existing
+   autocomplete logic and use autocomplete.css for the page-specific styling."
+Prompt: "Compare the implemented pages with the mockups and fix any differences in spacing, sizing,
+   alignment, and colors. Make sure navigation works between all the pages and that the app
+   compiles and runs."
 Auto-complete page connected to the database by Dev Sheth, 11/18/2026, with AI assistance (Claude).
 */
 /**
@@ -57,6 +64,7 @@ public class AutoCompletePage {
     private boolean suppress; // true while the code (not the user) changes the text
 
     /** Keeps the old signature so the existing tests still compile. */
+    // Written by Antony Sajesh, 10/26/2026.
     public AutoCompletePage() {
         this(null);
     }
@@ -76,12 +84,14 @@ public class AutoCompletePage {
         view.getStylesheets().add(new File("src/ui/css/autocomplete.css").toURI().toString());
     }
 
+    // Written by Antony Sajesh, 10/26/2026.
     public Parent getView() {
         return view;
     }
 
     // ---------------- Heading and editor ----------------
 
+    // Written by Antony Sajesh, 10/26/2026.
     private HBox header() {
         VBox heading = Widgets.header("Auto-complete",
                 "Type normally. Suggestions appear after a space, period, or comma.");
@@ -102,6 +112,7 @@ public class AutoCompletePage {
         return header;
     }
 
+    // Written by Antony Sajesh, 10/26/2026.
     private VBox editorCard() {
         text.setWrapText(true);
         text.setPromptText("Start typing a sentence...");
@@ -340,6 +351,7 @@ public class AutoCompletePage {
 
     // ---------------- Session and learning notes ----------------
 
+    // Written by Antony Sajesh, 10/26/2026.
     private VBox sessionCard() {
         Label title = new Label("This session");
         title.getStyleClass().add("section-title");
@@ -349,6 +361,7 @@ public class AutoCompletePage {
         return card;
     }
 
+    // Written by Antony Sajesh, 10/26/2026.
     private HBox statRow(String title, Label value) {
         Region gap = new Region();
         HBox.setHgrow(gap, Priority.ALWAYS);

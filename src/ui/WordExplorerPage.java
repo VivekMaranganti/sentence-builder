@@ -14,6 +14,13 @@ import java.util.function.Function;
 
 /*
 Word Explorer layout and styling by Antony Sajesh, 10/26/2026.
+Used AI (Claude) to build this page from our mockup.
+Prompt: "Build WordExplorerPage.java using the word explorer mockup as the layout reference.
+   Match the search area and how the word information is displayed. Use the existing backend
+   methods for the functionality and put the page-specific styling in explorer.css."
+Prompt: "Compare the implemented pages with the mockups and fix any differences in spacing, sizing,
+   alignment, and colors. Make sure navigation works between all the pages and that the app
+   compiles and runs."
 Word Explorer connected to the database by Dev Sheth, 11/18/2026, with AI assistance (Claude).
 */
 /**
@@ -55,6 +62,7 @@ public class WordExplorerPage {
     private boolean showAllFollowers;
 
     /** Keeps the old signature so the existing tests still compile. */
+    // Written by Antony Sajesh, 10/26/2026.
     public WordExplorerPage() {
         this(null);
     }
@@ -68,6 +76,7 @@ public class WordExplorerPage {
         view.getStylesheets().add(new File("src/ui/css/explorer.css").toURI().toString());
     }
 
+    // Written by Antony Sajesh, 10/26/2026.
     public Parent getView() {
         return view;
     }
@@ -79,6 +88,7 @@ public class WordExplorerPage {
 
     // ---------------- Search and filters ----------------
 
+    // Written by Antony Sajesh, 10/26/2026.
     private HBox filters() {
         search.setPromptText("Search words...");
         search.setMinWidth(140);
@@ -177,6 +187,7 @@ public class WordExplorerPage {
 
     // ---------------- Word list ----------------
 
+    // Written by Antony Sajesh, 10/26/2026.
     private VBox wordsCard() {
         table.getColumns().add(column("Word", 1.5, AppService.WordRow::text));
         table.getColumns().add(column("Count", 1, word -> String.valueOf(word.count())));
@@ -226,6 +237,7 @@ public class WordExplorerPage {
 
     // ---------------- Selected word ----------------
 
+    // Written by Antony Sajesh, 10/26/2026.
     private VBox detailsCard() {
         wordLabel.getStyleClass().addAll("mono", "stat-value");
         VBox heading = new VBox(4, Widgets.caption("Selected word"), wordLabel, nextInfo);

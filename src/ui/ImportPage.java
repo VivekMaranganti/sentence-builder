@@ -35,6 +35,14 @@ import java.util.function.Function;
 /*
 Import page connected to the importer by Dev Sheth, 11/17/2026, with AI assistance (Claude).
 Layout and styling by Sushant Ganji, 10/20/2026.
+Used AI (Claude) to build this page from our mockup.
+Prompt: "Build ImportPage.java based on the import page mockup. Match the placement of the headings,
+   controls, and results shown. Connect it to the existing backend methods where available,
+   and use clearly labeled sample data where needed for now. Add the page-specific styling
+   in import.css."
+Prompt: "Compare the implemented pages with the mockups and fix any differences in spacing, sizing,
+   alignment, and colors. Make sure navigation works between all the pages and that the app
+   compiles and runs."
 */
 /**
  * The Import page: pick text files, choose how to read them, and see the import

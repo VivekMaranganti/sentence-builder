@@ -16,6 +16,11 @@ import java.util.function.Consumer;
 
 /*
 Written by Sushant Ganji, 10/20/2026.
+Used AI (Claude) to build the sidebar along with the Import page, from our mockup.
+Prompt: see ImportPage.java (same prompt).
+Prompt: "Compare the implemented pages with the mockups and fix any differences in spacing, sizing,
+   alignment, and colors. Make sure navigation works between all the pages and that the app
+   compiles and runs."
 */
 /** The dark navigation sidebar shown on every page. */
 public class Sidebar {

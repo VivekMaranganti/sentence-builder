@@ -19,6 +19,14 @@ import java.util.function.Function;
 
 /*
 Reports page layout and styling by Antony Sajesh, 10/26/2026.
+Used AI (Claude) to build this page from our mockup.
+Prompt: "Build ReportsPage.java based on the reports page mockup. Match the placement of the
+   headings, controls, and results shown. Connect it to the existing backend methods where
+   available, and use clearly labeled sample data where needed for now. Add the page-specific
+   styling in reports.css."
+Prompt: "Compare the implemented pages with the mockups and fix any differences in spacing, sizing,
+   alignment, and colors. Make sure navigation works between all the pages and that the app
+   compiles and runs."
 Reports connected to the database by Dev Sheth, 11/18/2026, with AI assistance (Claude).
 */
 /**
@@ -51,6 +59,7 @@ public class ReportsPage {
     private int requestSeq;
 
     /** Keeps the old signature so the existing tests still compile. */
+    // Written by Antony Sajesh, 10/26/2026.
     public ReportsPage() {
         this(null);
     }
@@ -73,6 +82,7 @@ public class ReportsPage {
         view.getStylesheets().add(new File("src/ui/css/reports.css").toURI().toString());
     }
 
+    // Written by Antony Sajesh, 10/26/2026.
     public Parent getView() {
         return view;
     }
@@ -130,6 +140,7 @@ public class ReportsPage {
 
     // ---------------- Generated sentences ----------------
 
+    // Written by Antony Sajesh, 10/26/2026.
     private HBox generatedReport() {
         buildSentenceTable();
         VBox tableCard = new VBox(filters(), sentenceTable);
@@ -145,6 +156,7 @@ public class ReportsPage {
         return content;
     }
 
+    // Written by Antony Sajesh, 10/26/2026.
     private HBox filters() {
         search.setPromptText("Search sentences...");
         search.setMinWidth(140);
@@ -172,6 +184,7 @@ public class ReportsPage {
                 sentence -> String.valueOf(sentence.times()));
         times.setCellFactory(c -> new TableCell<>() {
             @Override
+            // Written by Antony Sajesh, 10/26/2026.
             protected void updateItem(String value, boolean empty) {
                 super.updateItem(value, empty);
                 setText(null);
@@ -201,6 +214,7 @@ public class ReportsPage {
 
     // ---------------- Summary ----------------
 
+    // Written by Antony Sajesh, 10/26/2026.
     private HBox totalsCard() {
         generatedTotal.getStyleClass().add("stat-value");
         duplicateTotal.getStyleClass().addAll("stat-value", "duplicate-total");
@@ -211,6 +225,7 @@ public class ReportsPage {
         return card;
     }
 
+    // Written by Antony Sajesh, 10/26/2026.
     private VBox duplicatesCard() {
         Label title = new Label("Duplicate rate by algorithm");
         title.getStyleClass().add("section-title");
